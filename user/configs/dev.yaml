@@ -1,0 +1,16 @@
+Mysql:
+  Host: "127.0.0.1"
+  Port: 3306
+  User: "root"
+  Password: "root"
+  Database: "forei_refer"
+
+Redis:
+  Host: "127.0.0.1"
+  Port: 6379
+  Password: "4ay1nkal3u8ed77y"
+  Database: 0
+
+SendSms:
+  Account: "C28419428"
+  Password: "510a45300222410494404cd3e9d131cb"

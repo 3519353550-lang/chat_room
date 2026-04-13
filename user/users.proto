@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package users;
+option go_package="./users";
+service Users {
+  rpc CourseDetailed(CourseDetailedRequest) returns(CourseDetailedResponse);
+  rpc AppointmentCourse(AppointmentCourseRequest) returns(AppointmentCourseResponse);
+  rpc IsAppointmentCourse(IsAppointmentCourseRequest) returns(IsAppointmentCourseResponse);
+  rpc MyAppointmentCourse(MyAppointmentCourseRequest) returns(MyAppointmentCourseResponse);
+}
+
+message MyAppointmentCourseRequest {
+  int64 userId = 1;
+}
+
+message MyAppointmentCourseResponse {
+ repeated  MyAppointmentCourse myAppointmentCourse = 1;
+}
+message MyAppointmentCourse {
+  int64 userId = 1;
+  int64 courseId = 2;
+  int64  Status  = 3;
+  string Remark = 4;
+}
+message IsAppointmentCourseRequest {
+  int64 courseId = 1;
+  int64 userId = 2;
+  int64 Status = 3;
+  string Remark = 4;
+}
+
+message IsAppointmentCourseResponse {
+  bool Success = 1;
+}
+
+message AppointmentCourseRequest {
+  int64 courseId = 1;
+  int64 userId = 2;
+}
+
+message AppointmentCourseResponse {
+  bool Success = 1;
+}
+message CourseDetailedRequest {
+  int64 courseId = 1;
+}
+
+message CourseDetailedResponse {
+    CourseDetailed courseDetailed  = 1;
+}
+
+message CourseDetailed {
+  string Name = 1;
+  float Price = 2;
+  string StartTime = 3;
+  string EndTime= 4;
+}

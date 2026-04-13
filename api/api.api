@@ -1,0 +1,55 @@
+syntax = "v1"
+
+info (
+	author: "sijiashuai"
+	email:  "3519353550@qq.com"
+)
+
+type IsAppointmentCourseRequest {
+	courseId int64  `json:"courseId"`
+	userId   int64  `json:"userId"`
+	Status   int64  `json:"status"`
+	Remark   string `json:"remark"`
+}
+
+type CourseDetailedRequest {
+	CourseId int64 `json:"courseId"`
+}
+
+type AppointmentCourseRequest {
+	CourseId int64 `json:"courseId"`
+	UserId   int64 `json:"userId"`
+}
+
+type MyAppointmentCourseRequest {
+	UserId int64 `json:"userId"`
+}
+
+type Response {
+	Data interface{} `json:"data"`
+	Msg  string      `json:"msg"`
+	Code int64       `json:"code"`
+}
+
+service api {
+	@handler MyAppointmentCourse // TODO: set handler name and delete this comment
+	post /my/appointment/course (MyAppointmentCourseRequest) returns (Response)
+
+	@handler IsAppointmentCourse // TODO: set handler name and delete this comment
+	post /is/appointment/course (IsAppointmentCourseRequest) returns (Response)
+
+	@handler CourseDetailed // TODO: set handler name and delete this comment
+	post /course/detailed (CourseDetailedRequest) returns (Response)
+
+	@handler AppointmentCourse // TODO: set handler name and delete this comment
+	post /appointment/course (AppointmentCourseRequest) returns (Response)
+}
+
+@server (
+	middleware: AuthType
+)
+service api {
+	@handler CreateUser // TODO: set handler name and delete this comment
+	post /users/create (Response)
+}
+
